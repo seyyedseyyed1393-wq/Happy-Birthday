@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d1c">
+<title>MOHSEN RUN — Birthday Edition</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap');
+:root{--bg:#070b17;--panel:#101a31;--line:#34476e;--cyan:#58eaff;--violet:#a78bfa;--pink:#ff65b5;--gold:#ffdf75;--text:#f4f7ff;--muted:#a9b8d8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 50% -20%,#253a72 0,transparent 55%),linear-gradient(180deg,#080d1c,#0b1020 75%,#070b15);overflow-x:hidden}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid white;outline-offset:3px}
+.topbar{width:min(1240px,95vw);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:17px 0;gap:12px}
+.logo{font:800 15px Orbitron,sans-serif;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 20px #58eaff55}
+.top-actions{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid #34476e;background:#111b33;color:#dce8ff;border-radius:30px;padding:8px 13px;font-size:12px}
+.pill:hover{border-color:var(--cyan)}
+.shell{width:min(1240px,95vw);margin:0 auto 24px}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:8px 0 14px}
+h1{font-size:clamp(25px,4vw,42px);line-height:1.1;margin:0;font-weight:900;letter-spacing:-1px}
+h1 span{color:var(--cyan);text-shadow:0 0 25px #58eaff55}
+.subtitle{margin:8px 0 0;color:var(--muted);font-size:13px}
+.hud{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#111b32;border:1px solid #34476e;border-radius:12px;padding:9px 13px;font-size:12px;color:#b9c8e8;min-width:90px}
+.stat b{display:block;color:#fff;font:700 18px Orbitron,sans-serif;margin-top:3px}
+.game-frame{position:relative;padding:8px;border-radius:22px;border:1px solid #40598b;background:linear-gradient(135deg,#273a65,#111a30 55%,#25335a);box-shadow:0 28px 90px #0009,0 0 55px #587aff18}
+canvas{width:100%;height:auto;display:block;border-radius:15px;background:#101a36;touch-action:none}
+.overlay{position:absolute;inset:8px;border-radius:15px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(130deg,#071022dc,#11152be8);backdrop-filter:blur(9px);transition:opacity .25s}
+.overlay.hidden{opacity:0;pointer-events:none}
+.dialog{width:min(560px,95%);padding:clamp(18px,4vw,34px);border:1px solid #536c9b;border-radius:22px;background:linear-gradient(145deg,#182747ed,#10182ded);box-shadow:0 20px 80px #0009}
+.emblem{font-size:54px;filter:drop-shadow(0 0 20px #62eaff77)}
+.kicker{font:700 10px Orbitron,sans-serif;letter-spacing:3px;color:var(--cyan);margin:6px 0 12px}
+.dialog h2{font-size:clamp(25px,4vw,39px);margin:0 0 8px}
+.dialog p{color:#bac8e6;line-height:2;margin:8px 0 20px;font-size:14px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.primary{border:0;border-radius:12px;padding:12px 24px;color:#07101c;background:linear-gradient(100deg,#54eaff,#a78bfa);font-weight:900;box-shadow:0 8px 25px #58eaff2c}
+.secondary{border:1px solid #465b86;border-radius:12px;padding:11px 18px;color:#e0e9ff;background:#1b2948}
+.primary:hover,.secondary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 5px 4px;color:#91a2c7;font-size:12px}
+.keys{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.key{font:12px Orbitron,sans-serif;border:1px solid #40547f;border-radius:7px;background:#121d36;color:#e5edff;padding:5px 8px}
+.touch{display:none;direction:ltr;gap:9px;align-items:center}
+.touch button{width:58px;height:52px;border:1px solid #4b6292;border-radius:13px;background:#182849;color:white;font-size:20px;touch-action:none}
+.toast{height:24px;text-align:center;color:#83eaff;font-size:12px;margin:4px 0 0}
+.footer{text-align:center;color:#68799f;font-size:11px;padding:15px 0 26px}
+@media(max-width:760px){.topbar{padding:12px 0}.heading{display:block}.hud{margin-top:12px}.touch{display:flex}.controls{justify-content:center}.game-frame{padding:5px;border-radius:15px}.overlay{inset:5px;border-radius:10px}.stat{min-width:75px;padding:7px 10px}.stat b{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">BYTEPLAY ARCADE</div>
+  <div class="top-actions">
+    <button class="pill" id="langBtn">EN</button>
+    <button class="pill" id="soundBtn">♫ <span id="soundLabel">Sound: OFF</span></button>
+  </div>
+</header>
+<main class="shell">
+  <section class="heading">
+    <div><h1 id="title">MOHSEN <span>RUN!</span></h1><p class="subtitle" id="subtitle">ستاره‌ها رو جمع کن، از ربات‌ها رد شو و به دروازه جشن برس!</p></div>
+    <div class="hud">
+      <div class="stat"><span id="scoreLabel">ستاره‌ها</span><b id="score">0 / 15</b></div>
+      <div class="stat"><span id="lifeLabel">جان</span><b id="lives">3</b></div>
+      <div class="stat"><span id="levelLabel">مرحله</span><b>01</b></div>
+    </div>
+  </section>
+  <div class="game-frame">
+    <canvas id="game" width="1280" height="720" aria-label="Mohsen Run platform game"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="dialog">
+        <div class="emblem" id="modalIcon">🎮</div>
+        <div class="kicker">BIRTHDAY OPERATION · 013</div>
+        <h2 id="modalTitle">آماده‌ای محسن؟</h2>
+        <p id="modalText">در یک ماجراجویی نئونی حرکت کن، بپر، ستاره‌ها رو جمع کن و مراقب ربات‌های نگهبان باش. وقتی همه ستاره‌ها رو گرفتی، دروازه تولد باز می‌شه!</p>
+        <div class="actions"><button class="primary" id="mainBtn">شروع بازی</button><button class="secondary" id="howBtn">راهنما</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="keys" id="keysText">حرکت: <span class="key">A</span><span class="key">D</span> یا <span class="key">←</span><span class="key">→</span> · پرش: <span class="key">SPACE</span></div>
+    <div class="touch"><button id="leftBtn">◀</button><button id="jumpBtn">⬆</button><button id="rightBtn">▶</button></div>
+    <span id="hintText">۱۵ ستاره رو پیدا کن تا پورتال فعال بشه.</span>
+  </div>
+  <div class="toast" id="toast">MISSION READY</div>
+</main>
+<footer class="footer">MADE FOR MOHSEN · LEVEL 13 UNLOCKED · BYTEPLAY</footer>
+<script>
+const T={
+fa:{subtitle:"ستاره‌ها رو جمع کن، از ربات‌ها رد شو و به دروازه جشن برس!",score:"ستاره‌ها",life:"جان",level:"مرحله",soundOn:"صدا: روشن",soundOff:"صدا: خاموش",start:"شروع بازی",how:"راهنما",ready:"آماده‌ای محسن؟",intro:"در یک ماجراجویی نئونی حرکت کن، بپر، ستاره‌ها رو جمع کن و مراقب ربات‌های نگهبان باش. وقتی همه ستاره‌ها رو گرفتی، دروازه تولد باز می‌شه!",keys:"حرکت: A و D یا ← و → · پرش: SPACE",hint:"۱۵ ستاره رو پیدا کن تا پورتال فعال بشه.",readyToast:"مأموریت آماده است!",found:"آفرین! یک ستاره دیگه پیدا کردی ⭐",need:"برای باز شدن پورتال، هنوز {n} ستاره باقی مونده!",hit:"اوه! مراقب ربات‌ها باش. یک جان کم شد!",lost:"این بار نشد! دوباره تلاش کن، قهرمان.",lostText:"ربات‌ها مأموریت رو سخت کردن؛ اما تو می‌تونی ازشون رد بشی. آماده‌ای دوباره امتحان کنی؟",retry:"تلاش دوباره",win:"تولدت مبارک محسن!",winText:"مأموریت رو فتح کردی، قهرمان! امیدوارم ۱۳ سالگیت پر از بازی‌های باحال، ماجراجویی‌های تازه، خنده و اتفاق‌های فوق‌العاده باشه. همیشه مرحله بعدی رو با قدرت شروع کن!",again:"جشن دوباره",complete:"مرحله با موفقیت تموم شد! 🎂",guide:"راهنمای بازی",guideText:"با چپ و راست حرکت کن و با Space بپر. روی موبایل از دکمه‌های پایین استفاده کن. ستاره‌ها رو جمع کن، از ربات‌ها دوری کن و در پایان وارد پورتال بنفش شو.",close:"فهمیدم",portal:"پورتال فعال شد! برو سمت دروازه ✨"},
+en:{subtitle:"Collect stars, dodge the bots, and reach the birthday gate!",score:"STARS",life:"LIVES",level:"LEVEL",soundOn:"Sound: ON",soundOff:"Sound: OFF",start:"START GAME",how:"HOW TO PLAY",ready:"READY, MOHSEN?",intro:"Run through a neon adventure, jump across platforms, collect every star, and avoid the guardian bots. Find all the stars to unlock the birthday portal!",keys:"MOVE: A / D or ← / → · JUMP: SPACE",hint:"Find all 15 stars to activate the portal.",readyToast:"MISSION READY!",found:"Nice! You found another star ⭐",need:"The portal needs {n} more stars!",hit:"Watch out for the bots! One life lost.",lost:"Not this time! Give it another try, hero.",lostText:"Those guardian bots made things tricky. But you can beat this mission. Ready for another run?",retry:"TRY AGAIN",win:"HAPPY BIRTHDAY, MOHSEN!",winText:"You did it, hero! May your 13th year be packed with awesome games, epic adventures, big laughs, and amazing memories. Keep powering up for the next level!",again:"PLAY AGAIN",complete:"MISSION COMPLETE! 🎂",guide:"HOW TO PLAY",guideText:"Move left and right, then press Space to jump. On mobile, use the touch buttons below the game. Collect all stars, avoid the bots, and enter the purple portal at the end.",close:"GOT IT",portal:"Portal activated! Head for the gate ✨"}
+};
+let lang="fa",sound=false,audio=null;
+const $=id=>document.getElementById(id);
+function tr(k){return T[lang][k]||k}
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";
+ $("langBtn").textContent=lang==="fa"?"EN":"فا";
+ $("subtitle").textContent=tr("subtitle");$("scoreLabel").textContent=tr("score");$("lifeLabel").textContent=tr("life");$("levelLabel").textContent=tr("level");
+ $("soundLabel").textContent=sound?tr("soundOn"):tr("soundOff");$("keysText").innerHTML=lang==="fa"?'حرکت: <span class="key">A</span><span class="key">D</span> یا <span class="key">←</span><span class="key">→</span> · پرش: <span class="key">SPACE</span>':'MOVE: <span class="key">A</span><span class="key">D</span> or <span class="key">←</span><span class="key">→</span> · JUMP: <span class="key">SPACE</span>';
+ $("hintText").textContent=tr("hint");
+ if(!running&&!ended){$("modalTitle").textContent=tr("ready");$("modalText").textContent=tr("intro");$("mainBtn").textContent=tr("start");$("howBtn").textContent=tr("how")}
+}
+$("langBtn").onclick=()=>{lang=lang==="fa"?"en":"fa";applyLang()};
+$("soundBtn").onclick=()=>{sound=!sound;$("soundLabel").textContent=sound?tr("soundOn"):tr("soundOff");beep(650)};
+function beep(f=600,d=.08){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.045,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+const canvas=$("game"),ctx=canvas.getContext("2d"),W=1280,H=720;
+const runImg=new Image(),idleImg=new Image();runImg.src="assets/mohsen-run.png";idleImg.src="assets/mohsen-idle.png";
+let running=false,ended=false,frame=0,camera=0,score=0,lives=3,keys={},touch={left:false,right:false,jump:false},lastJump=false,particles=[];
+const worldW=3600;
+const player={x:70,y:470,w:86,h:130,vx:0,vy:0,on:false,inv:0,face:1};
+const platforms=[
+{x:0,y:610,w:570,h:110},{x:650,y:535,w:300,h:34},{x:1030,y:465,w:300,h:34},{x:1400,y:555,w:340,h:34},{x:1810,y:475,w:300,h:34},{x:2190,y:555,w:370,h:34},{x:2640,y:475,w:330,h:34},{x:3060,y:580,w:540,h:140},
+{x:340,y:455,w:120,h:22},{x:820,y:380,w:115,h:22},{x:1190,y:330,w:120,h:22},{x:1600,y:420,w:110,h:22},{x:2010,y:360,w:115,h:22},{x:2440,y:420,w:110,h:22},{x:2840,y:350,w:120,h:22}
+];
+const starSpots=[[250,545],[405,400],[740,470],[875,325],[1135,400],[1245,275],[1530,490],[1650,365],[1935,420],[2050,305],[2320,510],[2490,365],[2750,430],[2890,295],[3230,510]];
+const stars=starSpots.map(([x,y])=>({x,y,got:false}));
+const bots=[{x:770,y:500,min:680,max:910,v:1.5},{x:1510,y:520,min:1430,max:1690,v:1.8},{x:2290,y:520,min:2210,max:2500,v:2},{x:3160,y:545,min:3090,max:3460,v:2.2}];
+const portal={x:3460,y:490};
+function reset(){player.x=70;player.y=470;player.vx=player.vy=0;player.inv=0;score=0;lives=3;camera=0;stars.forEach(s=>s.got=false);bots.forEach((b,i)=>b.x=[770,1510,2290,3160][i]);particles=[];score=0;updateHud()}
+function updateHud(){$("score").textContent=score+" / "+stars.length;$("lives").textContent=lives}
+function rr(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+function drawBackground(){
+ let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#101d43");g.addColorStop(.55,"#17294d");g.addColorStop(1,"#24375d");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // stars and nebula glow
+ for(let i=0;i<120;i++){let x=((i*173-camera*.13)%W+W)%W,y=(i*97)%440;ctx.globalAlpha=.25+(i%4)*.13;ctx.fillStyle=i%5===0?"#74f1ff":"#d6e6ff";ctx.fillRect(x,y,2+(i%3),2+(i%3))}ctx.globalAlpha=1;
+ let neb=ctx.createRadialGradient(820,190,10,820,190,390);neb.addColorStop(0,"#7256c944");neb.addColorStop(1,"#7256c900");ctx.fillStyle=neb;ctx.fillRect(300,0,800,500);
+ // moons
+ ctx.save();ctx.shadowColor="#7deaff";ctx.shadowBlur=35;ctx.fillStyle="#a7eaff";ctx.beginPath();ctx.arc(1040,115,43,0,Math.PI*2);ctx.fill();ctx.restore();
+ // layered mountains/city silhouettes
+ for(let layer=0;layer<3;layer++){let speed=.18+layer*.12,base=560+layer*25;ctx.beginPath();ctx.moveTo(0,H);for(let i=0;i<=15;i++){let x=i*100-((camera*speed)%100),peak=base-50-((i*67+layer*41)%150);ctx.lineTo(x,peak);ctx.lineTo(x+55,base)}ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=["#14254a","#12203e","#101a34"][layer];ctx.fill()}
+ // skyline
+ for(let i=0;i<24;i++){let x=((i*120-camera*.48)%1600+1600)%1600-100,h=75+(i*53)%170;ctx.fillStyle="#0b1730";ctx.fillRect(x,555-h,72,h);for(let j=0;j<3;j++)for(let k=0;k<4;k++){ctx.fillStyle=(i+j+k)%3?"#55dfff38":"#a98cff55";ctx.fillRect(x+12+j*19,570-h+k*24,6,9)}}
+}
+function drawPlatform(p){let x=p.x-camera;if(x+p.w<-30||x>W+30)return;
+ ctx.save();ctx.shadowColor="#49dfff55";ctx.shadowBlur=15;rr(x,p.y,p.w,p.h,10,"#243d69","#4f8eb5");ctx.shadowBlur=0;
+ let gr=ctx.createLinearGradient(0,p.y,0,p.y+13);gr.addColorStop(0,"#8af5ff");gr.addColorStop(1,"#28a9c7");rr(x,p.y,p.w,9,5,gr);
+ ctx.fillStyle="#7c9bc533";for(let xx=x+18;xx<x+p.w-12;xx+=42){ctx.fillRect(xx,p.y+18,18,4)}
+ ctx.restore()}
+function drawStar(s){if(s.got)return;let x=s.x-camera;if(x<-40||x>W+40)return;ctx.save();ctx.translate(x,s.y+Math.sin(frame*.055+s.x)*7);ctx.rotate(frame*.018);ctx.shadowColor="#ffdf75";ctx.shadowBlur=23;ctx.fillStyle="#ffe58a";ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?9:22;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore()}
+function drawBot(b){let x=b.x-camera;ctx.save();ctx.translate(x,b.y+Math.sin(frame*.08+b.x)*4);ctx.shadowColor="#ff4f9d";ctx.shadowBlur=20;rr(-25,-31,50,43,13,"#d84b91","#ff9cc8");ctx.shadowBlur=0;rr(-16,-18,10,11,4,"#fff");rr(6,-18,10,11,4,"#fff");rr(-13,-15,5,7,2,"#17213e");rr(9,-15,5,7,2,"#17213e");ctx.strokeStyle="#ff9cc8";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-15,12);ctx.lineTo(-20,25);ctx.moveTo(15,12);ctx.lineTo(20,25);ctx.stroke();ctx.restore()}
+function drawPortal(){let x=portal.x-camera;ctx.save();ctx.translate(x,520);ctx.shadowColor="#a78bfa";ctx.shadowBlur=40;ctx.strokeStyle="#b99cff";ctx.lineWidth=13;ctx.beginPath();ctx.ellipse(0,-40,42,76,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle="#5deaff";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,-40,31,64,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#8e6bff33";ctx.beginPath();ctx.ellipse(0,-40,30,62,0,0,Math.PI*2);ctx.fill();ctx.restore();ctx.fillStyle="#f0eaff";ctx.font="bold 17px Vazirmatn";ctx.textAlign="center";ctx.fillText("BIRTHDAY",x,615)}
+function drawPlayer(){let x=player.x-camera,y=player.y;ctx.save();if(player.inv>0&&Math.floor(frame/5)%2===0)ctx.globalAlpha=.38;let moving=Math.abs(player.vx)>.4;let img=(moving||!player.on)?runImg:idleImg;
+ if(img.complete&&img.naturalWidth){let dw=player.w*(img===idleImg?1.12:1.2),dh=player.h*(img===idleImg?1.35:1.25);ctx.translate(x+player.w/2,y+player.h/2);if(player.face<0)ctx.scale(-1,1);ctx.shadowColor="#53eaff";ctx.shadowBlur=17;ctx.drawImage(img,-dw/2,-dh/2,dw,dh);ctx.shadowBlur=0}
+ else{rr(x,y,player.w,player.h,15,"#24c4d0","#fff")}
+ ctx.restore()}
+function burst(x,y,color,n=12){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:35+Math.random()*20,color,size:2+Math.random()*4})}}
+function drawParticles(){particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/55);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x-camera,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});}
+function update(){
+ if(!running)return;frame++;
+ let left=keys.ArrowLeft||keys.KeyA||touch.left,right=keys.ArrowRight||keys.KeyD||touch.right,jump=keys.Space||keys.ArrowUp||keys.KeyW||touch.jump;
+ player.vx=left?-5.2:right?5.2:0;if(player.vx)player.face=player.vx>0?1:-1;
+ if(jump&&!lastJump&&player.on){player.vy=-15.5;player.on=false;beep(420)}lastJump=jump;
+ player.vy=Math.min(player.vy+.72,17);player.x=Math.max(0,Math.min(worldW-player.w,player.x+player.vx));let oldY=player.y;player.y+=player.vy;player.on=false;
+ platforms.forEach(p=>{if(player.x+player.w-12>p.x&&player.x+12<p.x+p.w&&oldY+player.h<=p.y+12&&player.y+player.h>=p.y&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.on=true}});
+ if(player.y>H+100)hurt();
+ stars.forEach(s=>{if(!s.got&&Math.abs(player.x+player.w/2-s.x)<48&&Math.abs(player.y+player.h/2-s.y)<55){s.got=true;score++;updateHud();burst(s.x,s.y,"#ffe58a",18);beep(650+score*45);$("toast").textContent=tr("found");if(score===stars.length)$("toast").textContent=tr("portal")}});
+ bots.forEach(b=>{b.x+=b.v;if(b.x<b.min||b.x>b.max)b.v*=-1;if(player.inv<=0&&player.x+player.w-15>b.x-22&&player.x+15<b.x+22&&player.y+player.h-15>b.y-30&&player.y+12<b.y+12)hurt()});
+ if(player.inv>0)player.inv--;camera=Math.max(0,Math.min(worldW-W,player.x-W*.36));
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.13;p.life--});particles=particles.filter(p=>p.life>0);
+ if(player.x>portal.x-45&&player.x<portal.x+55){if(score===stars.length)finish();else $("toast").textContent=tr("need").replace("{n}",stars.length-score)}
+}
+function hurt(){if(player.inv>0)return;lives--;updateHud();beep(140,.18);burst(player.x+player.w/2,player.y+player.h/2,"#ff65b5",18);if(lives<=0){running=false;ended=true;showDialog("💫",tr("lost"),tr("lostText"),tr("retry"),()=>{reset();ended=false;running=true})}else{player.x=Math.max(30,player.x-145);player.y=340;player.vy=0;player.inv=110;$("toast").textContent=tr("hit")}}
+function finish(){running=false;ended=true;beep(880,.2);burst(portal.x,470,"#ffe58a",55);showDialog("🎂",tr("win"),tr("winText"),tr("again"),()=>{reset();ended=false;running=true});$("toast").textContent=tr("complete")}
+function showDialog(icon,title,body,btn,fn){$("modalIcon").textContent=icon;$("modalTitle").textContent=title;$("modalText").textContent=body;$("mainBtn").textContent=btn;$("howBtn").style.display="none";$("mainBtn").onclick=()=>{$("overlay").classList.add("hidden");fn()};$("overlay").classList.remove("hidden")}
+function showGuide(){$("modalIcon").textContent="🕹️";$("modalTitle").textContent=tr("guide");$("modalText").textContent=tr("guideText");$("mainBtn").textContent=tr("close");$("howBtn").style.display="none";$("mainBtn").onclick=()=>{$("overlay").classList.add("hidden");$("howBtn").style.display=""};$("overlay").classList.remove("hidden")}
+$("mainBtn").onclick=()=>{$("overlay").classList.add("hidden");reset();running=true;$("toast").textContent=tr("readyToast")};
+$("howBtn").onclick=showGuide;
+function loop(){ctx.clearRect(0,0,W,H);drawBackground();platforms.forEach(drawPlatform);stars.forEach(drawStar);bots.forEach(drawBot);drawPortal();drawParticles();drawPlayer();update();requestAnimationFrame(loop)}
+document.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();keys[e.code==="Space"?"Space":e.code]=true});
+document.addEventListener("keyup",e=>{keys[e.code]=false;keys[e.key]=false});
+function bind(id,k){let el=$(id);el.addEventListener("pointerdown",e=>{e.preventDefault();touch[k]=true;el.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>el.addEventListener(ev,()=>touch[k]=false))}
+bind("leftBtn","left");bind("rightBtn","right");bind("jumpBtn","jump");
+applyLang();reset();loop();
+</script>
+</body></html>
